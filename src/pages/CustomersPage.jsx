@@ -188,7 +188,9 @@ const CustomersPage = () => {
                   <td>{c.id}</td>
                   <td>{c.name}</td>
                   <td>{c.email}</td>
-                  <td>{c.accounts?.length ?? 0}</td>
+                  <td>
+                    <span className="badge badge-blue">{c.accounts?.length ?? 0}</span>
+                  </td>
                   <td className="actions">
                     <button
                       className="btn btn-sm"

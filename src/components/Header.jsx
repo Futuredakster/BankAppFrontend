@@ -4,8 +4,11 @@ import { NavLink } from 'react-router-dom';
 const Header = () => {
   return (
     <header className="header">
-      <span className="header-logo">🏦 BankApp</span>
+      <NavLink to="/" className="header-logo">🏦 BankApp</NavLink>
       <nav className="header-nav">
+        <NavLink to="/" end className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+          Home
+        </NavLink>
         <NavLink to="/customers" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
           Customers
         </NavLink>

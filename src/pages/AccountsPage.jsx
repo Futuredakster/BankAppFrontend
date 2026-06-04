@@ -9,6 +9,11 @@ import {
 
 const ACCOUNT_TYPES = ['Checking', 'Savings'];
 
+const formatBalance = (value) =>
+  new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(
+    parseFloat(value) || 0
+  );
+
 const AccountsPage = () => {
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -198,8 +203,12 @@ const AccountsPage = () => {
                 <tr key={a.id}>
                   <td>{a.id}</td>
                   <td>{a.accountNumber}</td>
-                  <td>{a.accountType}</td>
-                  <td>${parseFloat(a.balance).toFixed(2)}</td>
+                  <td>
+                    <span className={`badge ${a.accountType === 'Savings' ? 'badge-green' : 'badge-blue'}`}>
+                      {a.accountType}
+                    </span>
+                  </td>
+                  <td>{formatBalance(a.balance)}</td>
                   <td>{a.customerId}</td>
                   <td className="actions">
                     <button
