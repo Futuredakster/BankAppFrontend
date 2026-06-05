@@ -487,6 +487,21 @@ select.input {
   font-size: 1rem;
 }
 
+.hint {
+  background: var(--surface-2, rgba(127, 127, 127, 0.08));
+  border: 1px dashed var(--border);
+  border-radius: var(--r-md);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #666);
+  text-align: center;
+}
+
+.hint strong {
+  color: var(--text, inherit);
+  font-weight: 600;
+}
+
 .loading {
   display: flex;
   align-items: center;

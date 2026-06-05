@@ -51,6 +51,10 @@ const LoginPage = () => {
 
         {error && <div className="error">{error}</div>}
 
+        <div className="hint">
+          Username: <strong>admin</strong> &nbsp;·&nbsp; Password: <strong>password123</strong>
+        </div>
+
         <button className="btn btn-primary" type="submit" disabled={loading}>
           {loading ? 'Signing in...' : 'Sign In'}
         </button>
